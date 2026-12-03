@@ -179,7 +179,7 @@ audio{width:100%;margin-top:6px}
 .toast{position:fixed;bottom:calc(96px + var(--sb));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:40;width:max-content;max-width:88vw;text-align:center}
 .toast.on{opacity:1}
 .note{font-size:13px;color:var(--soft);text-align:center;margin:10px 24px 0}
-.logo{display:block;width:64px;height:auto;margin:34px auto 0;opacity:.85}
+.logo{display:block;width:230px;max-width:70%;height:auto;margin:34px auto 0;opacity:.9}
 .hide{display:none!important}
 .preview{background:var(--tan);color:#3a2f25;text-align:center;font-size:13px;padding:4px}
 @media (prefers-reduced-motion:no-preference){.view{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
@@ -194,7 +194,7 @@ audio{width:100%;margin-top:6px}
   </header>
   <div id="a2hsSlot"></div>
   <main id="main"></main>
-  <img class="logo" src="img/logo.png" alt="رفاه">
+  <img class="logo" src="img/lockup.png" alt="رفاه × The Journey Adventures">
   <p class="note">صوركِ وتسجيلاتكِ وكتاباتكِ محفوظة على هاتفكِ فقط، ولا يراها أحد غيركِ.</p>
 </div>
 
@@ -605,8 +605,7 @@ async function saveNameCard(i,btn){
     while(hOf()>H-500&&fs>24){fs-=2;lines=lay()}
     let y=320+Math.max(0,(H-500-hOf())/2);x.textAlign="right";
     for(const [l,col,ls] of lines){x.fillStyle=col;x.font=F(700,32);x.fillText(l,W-M,y+32);x.globalAlpha=.45;x.fillRect(M,y+46,W-2*M,2);x.globalAlpha=1;y+=66;x.fillStyle="#4D443B";x.font=F(400,fs);for(const ln of ls){y+=fs*1.7;x.fillText(ln,W-M,y-fs*.45)}y+=30}
-    x.textAlign="center";x.fillStyle="#7d7266";x.font=F(400,28);x.fillText("الإمام الغزالي · المقصد الأسنى",W/2,H-130);
-    const lg=await loadImg(IMGSRC_LOGO).catch(()=>null);if(lg){const lw=90,lh=lg.height*lw/lg.width;x.globalAlpha=.8;x.drawImage(lg,(W-lw)/2,H-110,lw,lh);x.globalAlpha=1}
+    x.textAlign="center";x.fillStyle="#7d7266";x.font=F(400,28);x.fillText("الإمام الغزالي · المقصد الأسنى",W/2,H-90);
     const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.92));
     if(!downloads){const u=URL.createObjectURL(blob);sheet.innerHTML=`<img src="${u}" alt=""><div class="row"><button data-a="close">إغلاق</button></div>`;return}
     const res=await downloads.save({filename:`asma-${i+1}.jpg`,data:blob});if(res&&res.status==="saved")toast("حُفظت البطاقة");
@@ -678,9 +677,9 @@ const F=(w,px)=>`${w} ${px}px "Fatimah Web","IBM Plex Sans Arabic",sans-serif`;
 async function buildPdf(){
   try{await document.fonts.load(F(700,40));await document.fonts.load(F(400,40))}catch(e){}
   const W=1240,H=1754,M=100,pages=[];let c,g,y;
-  const logoL=await loadImg("img/logo-light.png").catch(()=>null), logoD=await loadImg("img/logo.png").catch(()=>null);
+  const logoL=await loadImg("img/lockup-light.png").catch(()=>null), logoD=await loadImg("img/lockup.png").catch(()=>null);
   function newPage(){c=document.createElement("canvas");c.width=W;c.height=H;g=c.getContext("2d");g.fillStyle="#F4F1EA";g.fillRect(0,0,W,H);g.direction="rtl";g.textAlign="right";
-    if(logoD){const lw=70,lh=logoD.height*lw/logoD.width;g.globalAlpha=.7;g.drawImage(logoD,(W-lw)/2,H-70-lh,lw,lh);g.globalAlpha=1}
+    if(logoD){const lw=190,lh=logoD.height*lw/logoD.width;g.globalAlpha=.7;g.drawImage(logoD,(W-lw)/2,H-70-lh,lw,lh);g.globalAlpha=1}
     pages.push(c);y=M}
   const room=h=>{if(y+h>H-150)newPage()};
   function text(t,size,col,w=400,lh=1.75,max=W-2*M){g.font=F(w,size);const ls=wrap(g,t,max);for(const l of ls){room(size*lh);g.font=F(w,size);g.fillStyle=col;g.textAlign="right";g.direction="rtl";g.fillText(l,W-M,y+size);y+=size*lh}}
@@ -692,7 +691,7 @@ async function buildPdf(){
   g.textAlign="center";g.fillStyle="#fff";g.font=F(700,110);g.fillText("القلب المتّسِع",W/2,H-560);
   g.font=F(400,46);g.fillStyle="#ECAF81";g.fillText("دفتر رحلتي · مراكش والأطلس",W/2,H-460);
   g.font=F(400,36);g.fillStyle="#F4F1EA";g.fillText(`${fmtD.format(dayDate(0))} – ${fmtD.format(dayDate(DAYS.length-1))}`,W/2,H-395);
-  if(logoL){const lw=170,lh=logoL.height*lw/logoL.width;g.drawImage(logoL,(W-lw)/2,H-120-lh,lw,lh)}
+  if(logoL){const lw=380,lh=logoL.height*lw/logoL.width;g.drawImage(logoL,(W-lw)/2,H-120-lh,lw,lh)}
   // days
   for(let i=0;i<DAYS.length;i++){
     if(!isOpen(i))continue;

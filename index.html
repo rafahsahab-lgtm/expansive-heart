@@ -717,7 +717,7 @@ async function buildPdf(){
     if(be){text("جسدي اليوم",28,"#81836C",700);text(be,32,"#4D443B");gap(24)}
     text(d.q,32,"#5a5480",700);if(refl[i])text(refl[i],32,"#4D443B");else text("—",32,"#7d7266");
   }
-  const {jsPDF}=(await loadLib("https:\/\/cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js","jspdf"));
+  const {jsPDF}=(await loadLib("lib/jspdf.umd.min.js","jspdf"));
   const pdf=new jsPDF({unit:"pt",format:"a4",compress:true});
   pages.forEach((p,k)=>{if(k)pdf.addPage();pdf.addImage(p.toDataURL("image/jpeg",.82),"JPEG",0,0,595.28,841.89)});
   return pdf.output("blob");
@@ -732,7 +732,7 @@ async function exportPdf(btn){
 async function exportZip(btn){
   if(!downloads){toast("افتحي الصفحة في متصفح الهاتف للحفظ");return}
   const old=btn.innerHTML;btn.disabled=true;btn.textContent="جاري التجهيز…";
-  try{const JSZip=await loadLib("https:\/\/cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js","JSZip");const z=new JSZip();
+  try{const JSZip=await loadLib("lib/jszip.min.js","JSZip");const z=new JSZip();
     const ext=b=>{const t=(b.type||"").split("/")[1]||"";return (b.name&&b.name.includes(".")?b.name.split(".").pop():{"mpeg":"mp3","mp4":"m4a","x-m4a":"m4a","webm":"webm","wav":"wav","aac":"aac","ogg":"ogg"}[t]||t||"m4a")};
     let k=0;for(const e of entries.slice().sort((a,b)=>a.ts-b.ts)){if(!e.blob)continue;k++;const nm=`day${DAYS[e.day].n}-${String(k).padStart(2,"0")}`;
       if(e.type==="audio")z.file(`recordings/${nm}.${ext(e.blob)}`,e.blob);else if(e.type==="photo")z.file(`photos/${nm}.jpg`,e.blob)}
@@ -830,5 +830,6 @@ checkAway();ls.set("seen",Date.now());armNudge();
 openDB().then(async d=>{idb=d;entries=await allE();render();if(!d)toast("لن تُحفظ الإضافات بعد إغلاق الصفحة في هذا المتصفح")});
 }
 </script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>

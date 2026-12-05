@@ -1,4 +1,4 @@
-const V="qalb-v1";
+const V="qalb-v2";
 const FILES=["./", "index.html", "lib/jspdf.umd.min.js", "lib/jszip.min.js", "img/icon.png", "img/lockup-light.png", "img/lockup.png", "img/logo-light.png", "img/logo.png", "img/p1.jpg", "img/p10.jpg", "img/p11.jpg", "img/p12.jpg", "img/p2.jpg", "img/p3.jpg", "img/p4.jpg", "img/p5.jpg", "img/p6.jpg", "img/p7.jpg", "img/p8.jpg", "img/p9.jpg", "img/wallpaper.jpg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
